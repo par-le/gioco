@@ -138,9 +138,7 @@ function App() {
   useEffect(() => {
     if (isGameWon) {
       setTimeout(() => {
-        setSuccessAlert(
-          WIN_MESSAGES[Math.floor(Math.random() * WIN_MESSAGES.length)]
-        )
+        setSuccessAlert(WIN_MESSAGES[guesses.length - 1])
 
         setTimeout(() => {
           setSuccessAlert('')

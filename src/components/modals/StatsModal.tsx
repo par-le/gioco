@@ -63,7 +63,7 @@ export const StatsModal = ({
         {GUESS_DISTRIBUTION_TEXT}
       </h4>
       <Histogram gameStats={gameStats} />
-      {(isGameLost || isGameWon) && (
+{(isGameLost || isGameWon) && (
         <div className="mt-5 sm:mt-6 dark:text-white">
           <div className="flex justify-between items-center mb-4">
             <div>

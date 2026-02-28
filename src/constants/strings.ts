@@ -1,6 +1,13 @@
 export const GAME_TITLE = process.env.REACT_APP_GAME_NAME!
 
-export const WIN_MESSAGES = ['Great Job!', 'Awesome', 'Well done!']
+export const WIN_MESSAGES = [
+  'Sei un chiaroveggente!',       // 1 tentativo
+  'Fenomenale, complimenti!',     // 2 tentativi
+  'Ottimo lavoro!',               // 3 tentativi
+  'Bene, ci sei arrivato!',       // 4 tentativi
+  'Per un pelo, ma vale!',        // 5 tentativi
+  'Ce la fatta... per miracolo!', // 6 tentativi
+]
 export const GAME_COPIED_MESSAGE = 'Copiata la partita negli appunti'
 export const NOT_ENOUGH_LETTERS_MESSAGE = 'Non ci sono abbastanza lettere'
 export const WORD_NOT_FOUND_MESSAGE = 'Parola non presente nel dizionario'

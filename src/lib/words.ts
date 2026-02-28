@@ -42,16 +42,21 @@ export const findFirstUnusedReveal = (word: string, guesses: string[]) => {
 
 export const getWordOfDay = () => {
   // January 3, 2022 Game Epoch for Parle
-  const epochMs = new Date('January 3, 2022 00:00:00').valueOf()
-  const now = Date.now()
+  const epoch = new Date(2022, 0, 3) // mezzanotte locale del 3 gennaio 2022
+  const now = new Date()
+
+  // Mezzanotte locale di oggi e domani (gestisce correttamente ora legale/solare)
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+
+  // Math.round gestisce i giorni da 23h o 25h causati dai cambi ora legale
   const msInDay = 86400000
-  const index = Math.floor((now - epochMs) / msInDay)
-  const nextday = (index + 1) * msInDay + epochMs
+  const index = Math.round((today.getTime() - epoch.getTime()) / msInDay)
 
   return {
     solution: WORDS[index % WORDS.length].toUpperCase(),
     solutionIndex: index,
-    tomorrow: nextday,
+    tomorrow: tomorrow.getTime(),
   }
 }
 

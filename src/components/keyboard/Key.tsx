@@ -11,6 +11,7 @@ type Props = {
   status?: CharStatus
   onClick: (value: string) => void
   isRevealing?: boolean
+  actionColor?: 'blue' | 'red'
 }
 
 export const Key = ({
@@ -20,6 +21,7 @@ export const Key = ({
   value,
   onClick,
   isRevealing,
+  actionColor,
 }: Props) => {
   const keyDelayMs = REVEAL_TIME_MS * MAX_WORD_LENGTH
   const isHighContrast = getStoredIsHighContrastMode()
@@ -29,7 +31,7 @@ export const Key = ({
     {
       'transition ease-in-out': isRevealing,
       'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 active:bg-slate-400':
-        !status,
+        !status && !actionColor,
       'bg-slate-400 dark:bg-slate-800 text-white': status === 'absent',
       'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white':
         status === 'correct' && isHighContrast,
@@ -39,6 +41,10 @@ export const Key = ({
         status === 'correct' && !isHighContrast,
       'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white':
         status === 'present' && !isHighContrast,
+      'bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white':
+        actionColor === 'blue',
+      'bg-red-500 hover:bg-red-600 active:bg-red-700 text-white':
+        actionColor === 'red',
     }
   )
 
